@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "app_production.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "app_production.py"
+    }
+  ],
+  "env": {
+    "FLASK_SECRET_KEY": "freshmart_production_secret_key_2024",
+    "DB_HOST": "localhost",
+    "DB_USER": "root",
+    "DB_PASSWORD": "",
+    "DB_NAME": "freshmart_db",
+    "DB_PORT": "3306"
+  }
+}

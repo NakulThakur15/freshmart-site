@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Products - FRESHMART{% endblock %}
+
+{% block content %}
+    <section class="products-page">
+        <div class="container">
+            <h1 class="page-title">Our Products</h1>
+            
+            <!-- Search and Filter Section -->
+            <div class="products-controls">
+                <div class="search-bar">
+                    <form method="GET" action="{{ url_for('products') }}">
+                        <input type="text" name="search" placeholder="Search products..." value="{{ search_query }}">
+                        <button type="submit"><i class="fas fa-search"></i></button>
+                    </form>
+                </div>
+                
+                <div class="category-filters">
+                    <a href="{{ url_for('products') }}" class="filter-btn {% if not selected_category %}active{% endif %}">All</a>
+                    <a href="{{ url_for('products', category='Vegetables') }}" class="filter-btn {% if selected_category == 'Vegetables' %}active{% endif %}">Vegetables</a>
+                    <a href="{{ url_for('products', category='Fruits') }}" class="filter-btn {% if selected_category == 'Fruits' %}active{% endif %}">Fruits</a>
+                    <a href="{{ url_for('products', category='Snacks') }}" class="filter-btn {% if selected_category == 'Snacks' %}active{% endif %}">Snacks</a>
+                    <a href="{{ url_for('products', category='Dairy') }}" class="filter-btn {% if selected_category == 'Dairy' %}active{% endif %}">Dairy</a>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            {% if products %}
+                <div class="product-grid">
+                    {% for product in products %}
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="{{ product.image_url }}?t={{ current_time }}" alt="{{ product.name }}">
+                            <span class="product-badge">{{ product.category }}</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>{{ product.name }}</h3>
+                            <p class="product-price">₹{{ "%.2f"|format(product.price) }}</p>
+                            <div class="product-actions">
+                                <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-add-cart">
+                                    <i class="fas fa-cart-plus"></i> Add to Cart
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="no-products">
+                    <i class="fas fa-box-open"></i>
+                    <h3>No products found</h3>
+                    <p>Try adjusting your search or browse our categories.</p>
+                    <a href="{{ url_for('products') }}" class="btn btn-primary">Browse All Products</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}

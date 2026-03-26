@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Register - FRESHMART{% endblock %}
+
+{% block content %}
+    <section class="auth-page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-form">
+                    <div class="auth-header">
+                        <div class="auth-logo">
+                            <i class="fas fa-shopping-basket"></i>
+                        </div>
+                        <h2>Create Account</h2>
+                        <p>Join FRESHMART for fresh groceries delivered to your door</p>
+                    </div>
+                    
+                    <form method="POST" action="{{ url_for('register') }}">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" required placeholder="Enter your email">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" name="password" required placeholder="Create a password" minlength="6">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                    </form>
+                    
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a></p>
+                    </div>
+                </div>
+                
+                <div class="auth-info">
+                    <h3>Benefits of Joining FRESHMART</h3>
+                    <ul>
+                        <li><i class="fas fa-gift"></i> Exclusive offers and discounts</li>
+                        <li><i class="fas fa-bolt"></i> Faster checkout process</li>
+                        <li><i class="fas fa-history"></i> Order history tracking</li>
+                        <li><i class="fas fa-heart"></i> Save your favorite products</li>
+                        <li><i class="fas fa-bell"></i> Get notified about new products</li>
+                    </ul>
+                    
+                    <div class="features-highlight">
+                        <h4>What You Get:</h4>
+                        <div class="feature-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Free delivery on first order</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-percentage"></i>
+                            <span>Special member discounts</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-headset"></i>
+                            <span>Priority customer support</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

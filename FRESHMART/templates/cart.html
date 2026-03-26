@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Shopping Cart - FRESHMART{% endblock %}
+
+{% block content %}
+    <section class="cart-page">
+        <div class="container">
+            <h1 class="page-title">Shopping Cart</h1>
+            
+            {% if cart_items %}
+                <div class="cart-container">
+                    <div class="cart-items">
+                        {% for item in cart_items %}
+                        <div class="cart-item">
+                            <div class="cart-item-image">
+                                <img src="{{ item.image_url }}?t={{ current_time }}" alt="{{ item.name }}">
+                            </div>
+                            <div class="cart-item-details">
+                                <h3>{{ item.name }}</h3>
+                                <p class="cart-item-price">₹{{ "%.2f"|format(item.price) }}</p>
+                            </div>
+                            <div class="cart-item-quantity">
+                                <div class="quantity-controls">
+                                    <a href="{{ url_for('update_cart', cart_id=item.id, action='decrease') }}" class="quantity-btn">
+                                        <i class="fas fa-minus"></i>
+                                    </a>
+                                    <span class="quantity">{{ item.quantity }}</span>
+                                    <a href="{{ url_for('update_cart', cart_id=item.id, action='increase') }}" class="quantity-btn">
+                                        <i class="fas fa-plus"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="cart-item-total">
+                                ₹{{ "%.2f"|format(item.price * item.quantity) }}
+                            </div>
+                            <div class="cart-item-remove">
+                                <a href="{{ url_for('remove_from_cart', cart_id=item.id) }}" class="remove-btn" onclick="this.closest('.cart-item').style.opacity='0.5';">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <h3>Order Summary</h3>
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span>₹{{ "%.2f"|format(total) }}</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Fee:</span>
+                            <span>₹20.00</span>
+                        </div>
+                        <div class="summary-row total-row">
+                            <span>Total:</span>
+                            <span>₹{{ "%.2f"|format(total + 20) }}</span>
+                        </div>
+                        <a href="{{ url_for('checkout') }}" class="btn btn-primary btn-block">Proceed to Checkout</a>
+                        <a href="{{ url_for('products') }}" class="btn btn-outline btn-block">Continue Shopping</a>
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Your cart is empty</h3>
+                    <p>Add some delicious products to get started!</p>
+                    <a href="{{ url_for('products') }}" class="btn btn-primary">Shop Now</a>
+                </div>
+            {% endif %}
+        </div>
+    </section>
+{% endblock %}
