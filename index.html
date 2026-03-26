@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}FRESHMART - Fresh Groceries Delivered to Your Doorstep{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Fresh Groceries, Delivered Fast!</h1>
+                <p>Shop from our wide range of fresh vegetables, fruits, dairy products, and snacks. Quality guaranteed!</p>
+                <a href="{{ url_for('products') }}" class="btn btn-primary">Shop Now</a>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-shopping-basket hero-icon"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Shop by Category</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="window.location.href='{{ url_for('products', category='Vegetables') }}'">
+                    <div class="category-icon">
+                        <i class="fas fa-carrot"></i>
+                    </div>
+                    <h3>Vegetables</h3>
+                    <p>Fresh & Organic</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='{{ url_for('products', category='Fruits') }}'">
+                    <div class="category-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Fruits</h3>
+                    <p>Sweet & Juicy</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='{{ url_for('products', category='Snacks') }}'">
+                    <div class="category-icon">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <h3>Snacks</h3>
+                    <p>Crunchy & Tasty</p>
+                </div>
+                <div class="category-card" onclick="window.location.href='{{ url_for('products', category='Dairy') }}'">
+                    <div class="category-icon">
+                        <i class="fas fa-cheese"></i>
+                    </div>
+                    <h3>Dairy</h3>
+                    <p>Fresh & Healthy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products Section -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="product-grid">
+                {% for product in featured_products %}
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="{{ product.image_url }}?v=2024" alt="{{ product.name }}">
+                    </div>
+                    <div class="product-info">
+                        <h3>{{ product.name }}</h3>
+                        <p class="product-category">{{ product.category }}</p>
+                        <p class="product-price">₹{{ "%.2f"|format(product.price) }}</p>
+                        <a href="{{ url_for('add_to_cart', product_id=product.id) }}" class="btn btn-add-cart">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="text-center">
+                <a href="{{ url_for('products') }}" class="btn btn-outline">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Fast Delivery</h3>
+                    <p>Get your groceries delivered within 24 hours</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Fresh Products</h3>
+                    <p>100% fresh and quality guaranteed products</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure Payment</h3>
+                    <p>Safe and secure payment options</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>Easy Returns</h3>
+                    <p>Hassle-free return policy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}
